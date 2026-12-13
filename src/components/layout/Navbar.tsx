@@ -10,6 +10,7 @@ export const Navbar: React.FC = () => {
     t,
     activeSection,
     setActiveSection,
+    galleryProjectSlug,
     navigateToSection,
     getUrlForSection,
   } = useLanguage();
@@ -43,7 +44,9 @@ export const Navbar: React.FC = () => {
         const targetSlug = SECTION_SLUGS[lang][section] || SECTION_SLUGS[lang]['home'];
         const firstSegment = window.location.pathname.split('/').filter(Boolean)[0];
         const basePath = firstSegment && firstSegment.toLowerCase() === 'portfolio-ms' ? '/portfolio-ms' : '';
-        const targetUrl = `${basePath}/${lang.toLowerCase()}/${targetSlug}`;
+        const projectSuffix =
+          section === 'gallery' && galleryProjectSlug ? `/${galleryProjectSlug}` : '';
+        const targetUrl = `${basePath}/${lang.toLowerCase()}/${targetSlug}${projectSuffix}`;
         if (window.location.pathname !== targetUrl) {
           window.history.replaceState({ section, lang }, '', targetUrl);
         }
@@ -99,7 +102,7 @@ export const Navbar: React.FC = () => {
       if (scrollTimeout) window.clearTimeout(scrollTimeout);
       if (navLockTimerRef.current) window.clearTimeout(navLockTimerRef.current);
     };
-  }, [lang, setActiveSection]);
+  }, [lang, setActiveSection, galleryProjectSlug]);
 
   const handleNavClick = (e: React.MouseEvent, sectionId: string) => {
     e.preventDefault();

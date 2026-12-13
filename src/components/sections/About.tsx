@@ -140,9 +140,10 @@ export const About: React.FC = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && !hasAnimatedRef.current) {
             runScramble();
             hasAnimatedRef.current = true;
+            observer.disconnect();
           }
         });
       },

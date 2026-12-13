@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /og-image.png
+Allow: /og/
+Allow: /gallery/
+
+Sitemap: https://www.msyaifulloh.my.id/sitemap.xml

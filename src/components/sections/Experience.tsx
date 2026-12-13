@@ -37,10 +37,10 @@ export interface MilestoneItem {
 
 export const Experience: React.FC = () => {
   const { lang, t } = useLanguage();
-  const [expandedId, setExpandedId] = useState<string>('exp-work-1');
+  const [expandedId, setExpandedId] = useState<string>('exp-work-telesales');
   const [filterType, setFilterType] = useState<'all' | 'work' | 'education' | 'organization'>('all');
   const [showAll, setShowAll] = useState<boolean>(false);
-  const INITIAL_COUNT = 2;
+  const INITIAL_COUNT = 4;
 
   // Refs for Anime.js
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -51,33 +51,65 @@ export const Experience: React.FC = () => {
 
   const milestones: MilestoneItem[] = [
     {
+      id: 'exp-work-telesales',
+      type: 'work',
+      role: 'Full-Stack Developer',
+      institution: lang === 'ID' ? 'Sistem Telesales & QA Monitoring' : 'Telesales & QA Monitoring System',
+      period: lang === 'ID' ? '2026 - Sekarang' : '2026 - Present',
+      location: 'Jakarta, Indonesia',
+      badgeLabel: lang === 'ID' ? 'PENGALAMAN KERJA' : 'WORK EXPERIENCE',
+      summary:
+        lang === 'ID'
+          ? 'Mengembangkan dan memelihara sistem operasional Telesales & Quality Assurance (QA) Monitoring berbasis Laravel dan Microsoft SQL Server untuk mendukung pelacakan performa tim, audit panggilan, serta pelaporan metrik real-time.'
+          : 'Developing and maintaining an enterprise Telesales & Quality Assurance (QA) Monitoring platform built on Laravel and Microsoft SQL Server to power team performance tracking, call auditing, and real-time reporting.',
+      deliverables: [
+        {
+          title: lang === 'ID' ? 'Arsitektur Backend Laravel & Microsoft SQL Server' : 'Laravel & Microsoft SQL Server Architecture',
+          desc:
+            lang === 'ID'
+              ? 'Mengoptimalkan integrasi Laravel dengan basis data Microsoft SQL Server (SQLSRV), mencakup query kompleks untuk rekapitulasi data telesales dan log aktivitas QA berskala besar.'
+              : 'Optimized Laravel integration with Microsoft SQL Server (SQLSRV), writing high-throughput queries for telesales recaps and large-scale QA audit logs.',
+          tags: ['Laravel', 'Microsoft SQL Server', 'REST API', 'Query Optimization'],
+        },
+        {
+          title: lang === 'ID' ? 'Modul QA Monitoring & Scoring Otomatis' : 'QA Monitoring & Automated Scoring Module',
+          desc:
+            lang === 'ID'
+              ? 'Membangun alur evaluasi kualitas layanan (QA scoring), validasi kepatuhan skrip, dan dashboard analitik performa harian untuk supervisor.'
+              : 'Built service quality evaluation workflows (QA scoring), script compliance checks, and daily performance analytics dashboards for supervisors.',
+          tags: ['QA Monitoring', 'Dashboard Analytics', 'RBAC', 'Reporting'],
+        },
+      ],
+      techStack: ['Laravel', 'PHP', 'Microsoft SQL Server', 'JavaScript', 'Tailwind CSS', 'Git'],
+    },
+    {
       id: 'exp-work-1',
       type: 'work',
-      role: 'Fullstack Developer',
+      role: 'Full-Stack Developer',
       institution: 'PT Cakrawala Parama Internasional',
       period: lang === 'ID' ? 'Maret - September 2026' : 'March - September 2026',
       location: 'Jakarta, Indonesia',
       badgeLabel: lang === 'ID' ? 'PENGALAMAN KERJA' : 'WORK EXPERIENCE',
       summary:
         lang === 'ID'
-          ? 'Merancang arsitektur RESTful API performa tinggi, sistem CMS multi-role terproteksi Sanctum RBAC, aplikasi HRIS terintegrasi validasi Geolocation & Payroll otomatis, serta mengelola deployment cloud hosting cPanel dengan stabilitas tinggi.'
-          : 'Architected high-performance RESTful APIs, enterprise multi-role RBAC CMS, geolocation-validated HRIS with automated payroll engines, and managed reliable cloud deployments across cPanel hosting infrastructure.',
+          ? 'Membangun website profil perusahaan SEO-optimized (cakrawala-internasional.co.id) hingga muncul di Google Sitelinks & AI Overviews, serta merancang sistem HRIS terintegrasi (goodpeople-hcms.com) dengan validasi GPS geofencing dan payroll otomatis.'
+          : 'Built an SEO-optimized corporate profile website (cakrawala-internasional.co.id) featured in Google Sitelinks & AI Overviews, and architected an integrated HRIS platform (goodpeople-hcms.com) with GPS geofencing and automated payroll.',
       deliverables: [
         {
-          title: lang === 'ID' ? 'Sistem CMS Multi-Role RBAC & Approval Workflow' : 'Multi-Role RBAC CMS & Approval Workflow',
+          title: lang === 'ID' ? 'Corporate Website & Custom Bilingual CMS (cakrawala-internasional.co.id)' : 'Corporate Website & Custom Bilingual CMS (cakrawala-internasional.co.id)',
           desc:
             lang === 'ID'
-              ? 'Merancang dan mengimplementasikan 30+ RESTful API endpoints berbasis Laravel dan Vue.js, mengamankan autentikasi token via Laravel Sanctum dengan otorisasi 3-tier Role-Based Access Control (RBAC), serta membangun approval workflow dwibahasa untuk jajaran eksekutif.'
-              : 'Architected and implemented 30+ RESTful API endpoints using Laravel and Vue.js, enforcing token security via Laravel Sanctum with a 3-tier Role-Based Access Control (RBAC) and delivering an executive-level bilingual approval workflow.',
-          tags: ['Laravel', 'Vue.js', 'Laravel Sanctum', 'REST API', 'RBAC'],
+              ? 'Membangun website profil perusahaan dwi-bahasa (ID/EN) dengan Custom Admin CMS untuk manajemen artikel, kategori, galeri, dan analitik pembaca, serta Technical SEO hingga muncul otomatis di Google Sitelinks & Google AI Overviews.'
+              : 'Built a bilingual (ID/EN) corporate website with a Custom Admin CMS for articles, categories, gallery, and reader analytics, engineered with Technical SEO to surface in Google Sitelinks & Google AI Overviews.',
+          tags: ['Laravel 12', 'Vue.js', 'Custom CMS', 'Technical SEO', 'Google AI Overviews'],
         },
         {
-          title: lang === 'ID' ? 'Aplikasi HRIS & Payroll Engine Otomatis' : 'HRIS & Automated Payroll Engine',
+          title: lang === 'ID' ? 'Enterprise HRIS & Geolocation Payroll (goodpeople-hcms.com)' : 'Enterprise HRIS & Geolocation Payroll (goodpeople-hcms.com)',
           desc:
             lang === 'ID'
-              ? 'Mengembangkan aplikasi HRIS berbasis Laravel dan React TypeScript dengan fitur presensi validasi Geolocation API (radius geofencing) serta otomatisasi kalkulasi payroll (gaji pokok, lembur, dan penalti) yang memangkas waktu proses rekapitulasi HR hingga ~60%.'
-              : 'Engineered web-based attendance (HRIS) featuring real-time geolocation boundary validation and automated payroll calculation algorithms built with Laravel 12 and React TypeScript, reducing HR processing time by ~60%.',
-          tags: ['Laravel 12', 'React', 'TypeScript', 'Geolocation', 'Payroll Engine'],
+              ? 'Mengembangkan sistem HRIS 3-tier RBAC (Employee, Admin/HR, Director) dengan absensi validasi GPS geofencing + foto wajah, pengajuan izin/cuti/reimburse bertingkat, sinkronisasi libur nasional & shift, serta kalkulasi payroll otomatis.'
+              : 'Engineered a 3-tier RBAC HRIS (Employee, Admin/HR, Director) featuring GPS geofencing + facial photo attendance, multi-level leave/reimburse approvals, national holiday & shift sync, and automated payroll calculations.',
+          tags: ['Laravel 12', 'React', 'TypeScript', 'GPS Geofencing', 'Payroll Engine'],
         },
         {
           title: lang === 'ID' ? 'Manajemen Environment & Cloud Hosting cPanel' : 'Environment & Cloud Infrastructure Management',
@@ -87,22 +119,6 @@ export const Experience: React.FC = () => {
               : 'Managed dependency configurations, multi-environment isolation (production/staging), and automated deployment routines across cPanel cloud infrastructure maintaining 99.9% uptime.',
           tags: ['cPanel', 'Deployment', 'Production/Staging', 'Dependency Mgmt'],
         },
-        {
-          title: lang === 'ID' ? 'Proposal Solusi Learning Management System (LMS)' : 'Enterprise LMS Technical Proposal',
-          desc:
-            lang === 'ID'
-              ? 'Memimpin penyusunan proposal teknis arsitektur perangkat lunak dan materi presentasi solusi Learning Management System (LMS) skala enterprise untuk tender klien sektor pemerintahan.'
-              : 'Spearheaded technical documentation and software architecture presentations for an enterprise Learning Management System (LMS) pitched in government procurement tenders.',
-          tags: ['LMS', 'Technical Documentation', 'System Architecture', 'Enterprise Pitch'],
-        },
-        {
-          title: lang === 'ID' ? 'Siklus Pengembangan Terstruktur (Waterfall SDLC)' : 'Full-Lifecycle Waterfall SDLC',
-          desc:
-            lang === 'ID'
-              ? 'Menerapkan metodologi SDLC Waterfall secara menyeluruh, mulai dari elisitasi kebutuhan bisnis, perancangan diagram sistem (DFD, ERD), hingga implementasi dan pengujian fungsional.'
-              : 'Applied end-to-end SDLC methodologies using the Waterfall framework to guide project execution from requirements analysis and system modeling (DFD/ERD) through production release.',
-          tags: ['Waterfall SDLC', 'System Analysis', 'DFD / ERD', 'Implementation'],
-        },
       ],
       techStack: [
         'Laravel 12',
@@ -110,16 +126,15 @@ export const Experience: React.FC = () => {
         'TypeScript',
         'Vue.js',
         'Laravel Sanctum',
-        'RESTful API',
+        'Technical SEO',
         'MySQL',
         'cPanel',
-        'SDLC Waterfall',
       ],
     },
     {
       id: 'exp-work-2',
       type: 'work',
-      role: lang === 'ID' ? 'Asisten Dosen (Part-Time)' : 'Teaching Assistant (Part-Time)',
+      role: lang === 'ID' ? 'Teaching Assistant (Asisten Dosen)' : 'Teaching Assistant',
       institution: 'Akademi Teknik Informatika Tunas Bangsa',
       period:
         lang === 'ID'
@@ -129,30 +144,19 @@ export const Experience: React.FC = () => {
       badgeLabel: lang === 'ID' ? 'PENGALAMAN KERJA' : 'WORK EXPERIENCE',
       summary:
         lang === 'ID'
-          ? 'Membimbing 10+ mahasiswa dalam penguasaan logika pemrograman dan pengembangan web full-stack, mendampingi aplikasi tugas akhir berbasis Waterfall SDLC hingga 100% lulus sidang, menegakkan standar Clean Code & Code Review berkala, serta mengedukasi alur Git dan AI-assisted coding tools.'
-          : 'Mentoring 10+ undergraduate students in programming logic and full-stack web development, supervising final capstone projects using Waterfall SDLC with a 100% on-time defense rate, conducting code reviews for Clean Code, and guiding Git and AI-assisted workflows.',
+          ? 'Membimbing mahasiswa dalam pemrograman web PHP, MySQL, dan perancangan sistem informasi (Flowchart, DFD, ERD), mendampingi proyek tugas akhir berbasis Waterfall SDLC, serta menegakkan standar Clean Code dan alur kerja Git/GitHub.'
+          : 'Mentoring undergraduate students in PHP web programming, MySQL, and information system design (Flowchart, DFD, ERD), supervising Waterfall SDLC capstone projects, and enforcing Clean Code & Git/GitHub workflows.',
       deliverables: [
         {
           title:
             lang === 'ID'
-              ? 'Mentoring Pemrograman & Web Full-Stack'
-              : 'Full-Stack Web Mentoring & Logic Fundamentals',
+              ? 'Mentoring Pemrograman Web PHP & MySQL'
+              : 'PHP & MySQL Web Programming Mentoring',
           desc:
             lang === 'ID'
               ? 'Membimbing 10+ mahasiswa dalam penguasaan logika pemrograman, algoritma dasar, dan pengembangan aplikasi web full-stack menggunakan PHP, MySQL, JavaScript, dan Tailwind CSS.'
               : 'Mentored 10+ undergraduate students in fundamental programming logic, relational data modeling, and full-stack web engineering using PHP, MySQL, JavaScript, and Tailwind CSS.',
           tags: ['PHP', 'MySQL', 'JavaScript', 'Tailwind CSS', 'Mentoring'],
-        },
-        {
-          title:
-            lang === 'ID'
-              ? 'Supervisi Proyek Tugas Akhir (Capstone)'
-              : 'Capstone Project Supervision (Waterfall SDLC)',
-          desc:
-            lang === 'ID'
-              ? 'Mendampingi mahasiswa secara intensif dalam perencanaan dan penyelesaian aplikasi tugas akhir berbasis metodologi Waterfall hingga tahap implementasi akhir, mempertahankan rasio kelulusan 100%.'
-              : 'Supervised end-to-end development of final capstone projects, guiding students through the Waterfall SDLC from requirements analysis to final implementation and successful defense.',
-          tags: ['Waterfall SDLC', 'Capstone Supervision', 'Project Delivery'],
         },
         {
           title:
@@ -168,35 +172,13 @@ export const Experience: React.FC = () => {
         {
           title:
             lang === 'ID'
-              ? 'Code Review, Debugging & Standar Clean Code'
-              : 'Code Review, Debugging & Clean Code',
+              ? 'Supervisi Tugas Akhir, Code Review & Git'
+              : 'Capstone Supervision, Code Review & Git',
           desc:
             lang === 'ID'
-              ? 'Melakukan peninjauan kode (code review) berkala dan sesi debugging langsung untuk memastikan kepatuhan terhadap standar clean code, keamanan data (mitigasi SQLi/XSS), serta efisiensi query.'
-              : 'Conducted structured code reviews and live debugging sessions to enforce clean code principles, system security (SQLi & XSS mitigations), and query efficiency.',
-          tags: ['Code Review', 'Debugging', 'Clean Code', 'Security Best Practices'],
-        },
-        {
-          title:
-            lang === 'ID'
-              ? 'Standar Kolaborasi Version Control (Git & GitHub)'
-              : 'Git & GitHub Collaboration Workflows',
-          desc:
-            lang === 'ID'
-              ? 'Mengarahkan mahasiswa dalam praktik kolaborasi pengembangan perangkat lunak berbasis version control menggunakan Git dan GitHub (branching, pull requests, conflict resolution).'
-              : 'Facilitated collaborative software workflows and version control practices leveraging Git and GitHub (feature branches, pull requests, and conflict resolution).',
-          tags: ['Git', 'GitHub', 'Version Control', 'Team Collaboration'],
-        },
-        {
-          title:
-            lang === 'ID'
-              ? 'Integrasi AI-Assisted Coding Tools'
-              : 'AI-Assisted Coding Tools Integration',
-          desc:
-            lang === 'ID'
-              ? 'Mengedukasi penerapan AI-assisted coding tools (seperti Antigravity IDE) secara etis dan terarah guna mempercepat proses troubleshooting serta meningkatkan produktivitas penulisan kode.'
-              : 'Guided students on the ethical and effective adoption of AI-assisted coding tools (such as Antigravity IDE) to accelerate troubleshooting speed and development productivity.',
-          tags: ['AI Tools', 'Antigravity IDE', 'Productivity', 'Prompt Engineering'],
+              ? 'Mendampingi mahasiswa menyelesaikan tugas akhir (100% lulus sidang), melakukan code review untuk keamanan (SQLi/XSS), serta mengarahkan kolaborasi Git/GitHub dan AI-assisted coding.'
+              : 'Supervised final capstone projects (100% defense pass rate), conducted security-focused code reviews (SQLi/XSS), and taught Git/GitHub and AI-assisted coding workflows.',
+          tags: ['Waterfall SDLC', 'Code Review', 'Git & GitHub', 'Antigravity IDE'],
         },
       ],
       techStack: [
@@ -207,9 +189,39 @@ export const Experience: React.FC = () => {
         'Git & GitHub',
         'System Architecture',
         'Clean Code',
-        'Antigravity IDE',
-        'Waterfall SDLC',
       ],
+    },
+    {
+      id: 'exp-work-freelance',
+      type: 'work',
+      role: lang === 'ID' ? 'Freelance Full-Stack Web & Mobile Developer' : 'Freelance Full-Stack Web & Mobile Developer',
+      institution: lang === 'ID' ? 'Proyek Klien UMKM & Produk Digital' : 'SME Client Projects & Commercial Digital Products',
+      period: lang === 'ID' ? '2024 - Sekarang' : '2024 - Present',
+      location: 'Jakarta, Indonesia (Remote)',
+      badgeLabel: lang === 'ID' ? 'FREELANCE & PRODUK' : 'FREELANCE & PRODUCTS',
+      summary:
+        lang === 'ID'
+          ? 'Membangun aplikasi POS Mobile offline-first untuk UMKM/toko material (Toko Material Tari Jaya), sistem web custom untuk bisnis & institusi, serta mengembangkan dan mengkomersialkan produk digital LocalVault (100% offline document & media utility suite).'
+          : 'Building offline-first Mobile POS apps for SMEs/building material stores (Toko Material Tari Jaya), custom web systems for businesses, and developing & commercializing LocalVault (100% offline document & media utility suite).',
+      deliverables: [
+        {
+          title: lang === 'ID' ? 'Offline-First Mobile POS & Inventory App (Toko Material Tari Jaya)' : 'Offline-First Mobile POS & Inventory App (Toko Material Tari Jaya)',
+          desc:
+            lang === 'ID'
+              ? 'Aplikasi kasir mobile 100% offline dengan pencatatan barang masuk/keluar, buku piutang/kasbon pelanggan, laporan laba kotor & arus kas (harian–tahunan), serta backup/restore Excel (.xlsx). Stabil dipakai operasional >3 bulan.'
+              : '100% offline mobile POS app with stock in/out tracking, customer receivable ledgers, gross profit & cashflow reports (daily–yearly), and Excel (.xlsx) backup/restore. Reliably used in operations for >3 months.',
+          tags: ['Offline-First Mobile', 'POS & Inventory', 'Excel (.xlsx)', 'UMKM'],
+        },
+        {
+          title: lang === 'ID' ? 'LocalVault — Produk Digital Komersial (Desktop & Mobile)' : 'LocalVault — Commercial Digital Product (Desktop & Mobile)',
+          desc:
+            lang === 'ID'
+              ? 'Suite utilitas dokumen & media 100% client-side/offline (PDF ↔ Office, kompresi PDF, konversi batch gambar/HEIC, ganti latar pasfoto, watermark KTP/KK). Dikomersialkan dengan lisensi seumur hidup dan meraih 34.500+ tayangan organik di Threads.'
+              : '100% client-side/offline document & media utility suite (PDF ↔ Office, PDF compression, batch image/HEIC conversion, ID photo background swap, sensitive watermark). Commercialized with lifetime licensing and 34,500+ organic views on Threads.',
+          tags: ['100% Client-Side', 'PDF & Media Suite', 'Lifetime License', '34.5K+ Views'],
+        },
+      ],
+      techStack: ['React', 'TypeScript', 'Laravel', 'Mobile POS', 'Offline-First', 'Technical SEO'],
     },
     {
       id: 'exp-work-3',
@@ -839,6 +851,81 @@ export const Experience: React.FC = () => {
             </button>
           </div>
         )}
+
+        {/* Layanan & Kolaborasi Freelance CTA */}
+        <div className="mt-16 rounded-3xl bg-[#1E1E1E] text-[#FDFBF7] p-6 sm:p-10 border border-[#3E3A36] shadow-warm-lg overflow-hidden relative">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C25E3E]/20 border border-[#C25E3E]/40 text-[#C25E3E] text-xs font-mono uppercase tracking-wider font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>
+                  {lang === 'ID'
+                    ? 'Layanan & Kolaborasi Freelance'
+                    : 'Freelance Services & Collaboration'}
+                </span>
+              </div>
+
+              <h3 className="font-sans font-bold text-2xl sm:text-3xl leading-snug">
+                {lang === 'ID'
+                  ? 'Butuh Website Perusahaan, Sistem HRIS, atau Aplikasi Kasir Custom?'
+                  : 'Need an SEO Corporate Website, HRIS, or Custom Web & Mobile App?'}
+              </h3>
+
+              <p className="text-sm sm:text-base text-[#D5D0C7] leading-relaxed">
+                {lang === 'ID'
+                  ? 'Saya menerima jasa pembuatan website company profile teroptimasi SEO, sistem informasi manajemen (HRIS, ERP, LMS), aplikasi POS/kasir mobile offline-first untuk UMKM, serta konsultasi arsitektur sistem.'
+                  : 'Available for SEO-optimized corporate websites, custom management systems (HRIS, ERP, LMS), offline-first mobile POS apps for SMEs, and full-stack system architecture consulting.'}
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {(lang === 'ID'
+                  ? [
+                      'Website & Technical SEO',
+                      'Sistem HRIS & Payroll',
+                      'Aplikasi POS Mobile Offline',
+                      'Custom Web App (Laravel & React)',
+                    ]
+                  : [
+                      'SEO Corporate Websites',
+                      'HRIS & Payroll Systems',
+                      'Offline-First Mobile POS',
+                      'Custom Web Apps (Laravel & React)',
+                    ]
+                ).map((service) => (
+                  <span
+                    key={service}
+                    className="text-xs font-mono px-3 py-1 rounded-full bg-[#2C2825] text-[#FDFBF7] border border-[#3E3A36]"
+                  >
+                    {service}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 flex-shrink-0">
+              <a
+                href={`https://wa.me/6285693672730?text=${encodeURIComponent(
+                  lang === 'ID'
+                    ? 'Halo Muhammad Syaifulloh, saya tertarik untuk konsultasi jasa pembuatan website / aplikasi.'
+                    : 'Hello Muhammad Syaifulloh, I would like to discuss a web / mobile app project.'
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-[#111111] font-sans font-bold text-sm shadow-lg transition-all hover:scale-[1.02] active:scale-95"
+              >
+                <span>
+                  {lang === 'ID' ? 'Konsultasi via WhatsApp' : 'Chat on WhatsApp'}
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <span className="text-[11px] font-mono text-[#A8A29E] text-center">
+                {lang === 'ID'
+                  ? 'Respon cepat • Jakarta & Remote'
+                  : 'Fast response • Jakarta & Remote'}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
