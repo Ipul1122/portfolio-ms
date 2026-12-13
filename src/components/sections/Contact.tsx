@@ -4,31 +4,18 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../ui
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
-import { Badge } from '../ui/badge';
 import {
   Check,
   Send,
   Sparkles,
-  MapPin,
-  ArrowUpRight,
-  Code,
-  Share2,
-  MessageSquare,
-  Mail,
-  ExternalLink,
-  Navigation,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useLanguage } from '../../context/LanguageContext';
 
 export const Contact: React.FC = () => {
   const { lang, t } = useLanguage();
-  const emailAddress = 'msyaifulloh2024@gmail.com';
-  const whatsappNumber = '6285693672730';
-  const linkedinUrl = 'https://www.linkedin.com/in/muhammad-syaifulloh-99a233305/';
-  const githubUrl = 'https://github.com/Ipul1122';
 
-  const [selectedTopic, setSelectedTopic] = useState<string>('Full-Stack Web Project');
+  const [selectedTopic, setSelectedTopic] = useState<string>('fullstack');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -66,11 +53,19 @@ export const Contact: React.FC = () => {
       label: lang === 'ID' ? 'Peluang Kerja / Karir' : 'Hiring & Collaboration',
       value: 'Career Opportunity / Collaboration',
     },
+    {
+      id: 'other',
+      label: lang === 'ID' ? 'Lainnya' : 'Other',
+      value: '',
+    },
   ];
 
-  const handleSelectTopic = (topic: { label: string; value: string }) => {
-    setSelectedTopic(topic.label);
-    setFormData((prev) => ({ ...prev, subject: topic.value }));
+  const handleSelectTopic = (topicId: string) => {
+    setSelectedTopic(topicId);
+    const matched = topicOptions.find((t) => t.id === topicId);
+    if (matched) {
+      setFormData((prev) => ({ ...prev, subject: matched.value }));
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -199,168 +194,9 @@ export const Contact: React.FC = () => {
           </div>
         </div>
 
-        {/* Two-Column Grid: G-Maps Embed & Direct Channels (Left) + Contact Form (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Column (6 cols): Google Maps Card & Channels */}
-          <div className="lg:col-span-6 flex flex-col space-y-6">
-            {/* Google Maps Embed Card */}
-            <Card className="bg-[#F4F0EA] border-[#E2DDD5] shadow-warm-sm hover:shadow-warm-md transition-all rounded-3xl overflow-hidden flex flex-col flex-1">
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#C25E3E] uppercase tracking-wider font-semibold">
-                    <Navigation className="w-4 h-4" />
-                    <span>{lang === 'ID' ? 'Peta Lokasi & Teritorial' : 'Location Map'}</span>
-                  </div>
-                  <Badge variant="terracotta" className="text-[10px] font-mono">
-                    Jakarta Barat, ID
-                  </Badge>
-                </div>
-                <CardTitle className="text-xl sm:text-2xl font-bold text-[#1E1E1E]">
-                  Masjid Nurul Haq & Sekitarnya
-                </CardTitle>
-                <CardDescription className="text-xs text-[#6E6A67]">
-                  {lang === 'ID'
-                    ? 'Tersedia untuk pertemuan tatap muka di wilayah Jakarta Barat & sekitarnya, maupun kolaborasi jarak jauh (remote).'
-                    : 'Available for on-site meetings across West Jakarta area & remote collaborations worldwide.'}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="p-0 flex-1 flex flex-col">
-                {/* Responsive Map Embed Container */}
-                <div className="relative w-full flex-1 min-h-[280px] sm:min-h-[320px] bg-[#1E1E1E] overflow-hidden border-y border-[#E2DDD5]">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d554.2545224745683!2d106.7989057953049!3d-6.163920722507781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sid!2sid!4v1788072660676!5m2!1sid!2sid"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    title="Google Maps Location - Jakarta Barat"
-                    className="w-full h-full min-h-[280px] sm:min-h-[320px] filter contrast-[1.03]"
-                  />
-                </div>
-
-                {/* Map Footer Bar */}
-                <div className="p-4 sm:p-5 bg-[#FDFBF7] flex items-center justify-between gap-3 text-xs font-mono text-[#6E6A67]">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C25E3E]" />
-                    <span>-6.16392, 106.79891 (WIB)</span>
-                  </div>
-
-                  <a
-                    href="https://maps.google.com/?q=-6.163920722507781,106.7989057953049"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#C25E3E] hover:text-[#1E1E1E] font-semibold transition-colors"
-                  >
-                    <span>{lang === 'ID' ? 'Buka di Maps' : 'Open in Maps'}</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Direct Instant Channels Card */}
-            <div className="p-5 rounded-3xl bg-[#F4F0EA]/80 border border-[#E2DDD5] shadow-warm-sm space-y-3">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#6E6A67] font-semibold flex items-center gap-1.5">
-                <Share2 className="w-3.5 h-3.5 text-[#C25E3E]" />
-                <span>{lang === 'ID' ? 'Jalur Kontak Cepat' : 'Direct Instant Channels'}</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {/* WhatsApp */}
-                <a
-                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                    lang === 'ID'
-                      ? 'Halo Syaiful, saya tertarik untuk berdiskusi tentang proyek web / kolaborasi...'
-                      : 'Hello Syaiful, I would like to discuss a web project / collaboration...'
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block"
-                >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    magnetic={true}
-                    className="w-full justify-between bg-[#FDFBF7] text-[#1E1E1E] border-[#E2DDD5] hover:border-emerald-600 hover:text-emerald-700 text-xs font-mono cursor-pointer"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>WhatsApp</span>
-                    </div>
-                    <ArrowUpRight className="w-3 h-3 text-[#6E6A67]" />
-                  </Button>
-                </a>
-
-                {/* Email Mailto */}
-                <a
-                  href={`mailto:${emailAddress}?subject=Project%20Inquiry%20from%20Portfolio`}
-                  className="block"
-                >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    magnetic={true}
-                    className="w-full justify-between bg-[#FDFBF7] text-[#1E1E1E] border-[#E2DDD5] hover:border-[#C25E3E] hover:text-[#C25E3E] text-xs font-mono cursor-pointer"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#C25E3E]" />
-                      <span>Email</span>
-                    </div>
-                    <ArrowUpRight className="w-3 h-3 text-[#6E6A67]" />
-                  </Button>
-                </a>
-
-                {/* GitHub */}
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block"
-                >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    magnetic={true}
-                    className="w-full justify-between bg-[#FDFBF7] text-[#1E1E1E] border-[#E2DDD5] hover:border-[#1E1E1E] text-xs font-mono cursor-pointer"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <Code className="w-3.5 h-3.5 text-[#1E1E1E]" />
-                      <span>GitHub</span>
-                    </div>
-                    <ArrowUpRight className="w-3 h-3 text-[#6E6A67]" />
-                  </Button>
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block"
-                >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    magnetic={true}
-                    className="w-full justify-between bg-[#FDFBF7] text-[#1E1E1E] border-[#E2DDD5] hover:border-[#0A66C2] hover:text-[#0A66C2] text-xs font-mono cursor-pointer"
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <ExternalLink className="w-3.5 h-3.5 text-[#0A66C2]" />
-                      <span>LinkedIn</span>
-                    </div>
-                    <ArrowUpRight className="w-3 h-3 text-[#6E6A67]" />
-                  </Button>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column (6 cols): Direct Message Form */}
-          <div className="lg:col-span-6 flex flex-col">
-            <Card className="bg-[#F4F0EA] border-[#E2DDD5] shadow-warm-md rounded-3xl overflow-hidden flex flex-col flex-1">
+        {/* Centered Direct Message / Inquiry Form */}
+        <div className="max-w-3xl mx-auto">
+          <Card className="bg-[#F4F0EA] border-[#E2DDD5] shadow-warm-md rounded-3xl overflow-hidden flex flex-col">
               <CardHeader className="pb-4">
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C25E3E] uppercase tracking-wider font-semibold mb-1">
                   <Sparkles className="w-4 h-4" />
@@ -409,30 +245,26 @@ export const Contact: React.FC = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4 flex-1 flex flex-col justify-between">
-                    {/* Quick Topic Chips */}
+                    {/* Topic Dropdown */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#6E6A67] mb-2 font-semibold">
+                      <label
+                        htmlFor="contact-topic"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#6E6A67] mb-2 font-semibold"
+                      >
                         {lang === 'ID' ? 'Pilih Topik Pembahasan' : 'Select Topic / Domain'}
                       </label>
-                      <div className="flex flex-wrap gap-1.5">
-                        {topicOptions.map((topic) => {
-                          const isSelected = selectedTopic === topic.label;
-                          return (
-                            <button
-                              key={topic.id}
-                              type="button"
-                              onClick={() => handleSelectTopic(topic)}
-                              className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all duration-200 cursor-pointer ${
-                                isSelected
-                                  ? 'bg-[#1E1E1E] text-[#FDFBF7] shadow-sm font-semibold'
-                                  : 'bg-[#FDFBF7] text-[#6E6A67] hover:text-[#1E1E1E] border border-[#E2DDD5]'
-                              }`}
-                            >
-                              {topic.label}
-                            </button>
-                          );
-                        })}
-                      </div>
+                      <select
+                        id="contact-topic"
+                        value={selectedTopic}
+                        onChange={(e) => handleSelectTopic(e.target.value)}
+                        className="w-full px-3.5 py-2.5 bg-[#FDFBF7] border border-[#E2DDD5] focus:border-[#C25E3E] focus:ring-1 focus:ring-[#C25E3E] focus:outline-none rounded-2xl text-xs font-mono text-[#1E1E1E] cursor-pointer"
+                      >
+                        {topicOptions.map((topic) => (
+                          <option key={topic.id} value={topic.id}>
+                            {topic.label}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -514,7 +346,6 @@ export const Contact: React.FC = () => {
                 )}
               </CardContent>
             </Card>
-          </div>
         </div>
       </div>
     </section>

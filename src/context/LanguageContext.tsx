@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { updateDocumentSeo } from '../utils/seo';
+import { trackPageView } from '../utils/analytics';
 
 export type Language = 'EN' | 'ID';
 
@@ -45,6 +47,8 @@ interface LanguageContextType {
   t: (key: string) => string;
   activeSection: string;
   setActiveSection: (section: string) => void;
+  galleryProjectSlug: string | null;
+  setGalleryProjectSlug: (slug: string | null, pushHistory?: boolean) => void;
   navigateToSection: (sectionId: string, customLang?: Language, pushHistory?: boolean) => void;
   getUrlForSection: (sectionId: string, targetLang?: Language) => string;
 }
@@ -221,9 +225,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   // Parse initial state from URL pathname
-  const parsePath = (): { initialLang: Language; initialSection: string } => {
+  const parsePath = (): { initialLang: Language; initialSection: string; initialProjectSlug: string | null } => {
     if (typeof window === 'undefined') {
-      return { initialLang: 'ID', initialSection: 'home' };
+      return { initialLang: 'ID', initialSection: 'home', initialProjectSlug: null };
     }
 
     const rawSegments = window.location.pathname.split('/').filter(Boolean);
@@ -234,6 +238,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const langCode = segments[0]?.toLowerCase();
     const slug = segments[1]?.toLowerCase();
+    const subSlug = segments[2]?.toLowerCase() || null;
 
     let resolvedLang: Language = 'ID';
     if (langCode === 'en') resolvedLang = 'EN';
@@ -244,11 +249,57 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
 
     const resolvedSection = slug && SLUG_TO_SECTION[slug] ? SLUG_TO_SECTION[slug] : 'home';
-    return { initialLang: resolvedLang, initialSection: resolvedSection };
+    const initialProjectSlug = resolvedSection === 'gallery' ? subSlug : null;
+    return { initialLang: resolvedLang, initialSection: resolvedSection, initialProjectSlug };
   };
 
   const [lang, setLangState] = useState<Language>(() => parsePath().initialLang);
   const [activeSection, setActiveSection] = useState<string>(() => parsePath().initialSection);
+  const [galleryProjectSlug, setGalleryProjectSlugState] = useState<string | null>(
+    () => parsePath().initialProjectSlug
+  );
+
+  // Sync dynamic SEO metadata & GA4 pageview whenever language or activeSection changes
+  useEffect(() => {
+    const baseSlug = SECTION_SLUGS[lang][activeSection] || SECTION_SLUGS[lang]['home'];
+    const fullSlug =
+      activeSection === 'gallery' && galleryProjectSlug
+        ? `${baseSlug}/${galleryProjectSlug}`
+        : baseSlug;
+    updateDocumentSeo(lang, activeSection, fullSlug);
+    trackPageView(`/${lang.toLowerCase()}/${fullSlug}`, document.title);
+  }, [lang, activeSection, galleryProjectSlug]);
+
+  const setGalleryProjectSlug = useCallback(
+    (slug: string | null, pushHistory: boolean = true) => {
+      setGalleryProjectSlugState(slug);
+      const basePath = getBasePath();
+      const gallerySlug = SECTION_SLUGS[lang]['gallery'];
+      const targetUrl = slug
+        ? `${basePath}/${lang.toLowerCase()}/${gallerySlug}/${slug}`
+        : `${basePath}/${lang.toLowerCase()}/${gallerySlug}`;
+
+      if (window.location.pathname !== targetUrl) {
+        if (pushHistory) {
+          window.history.pushState(
+            { section: 'gallery', lang, projectSlug: slug },
+            '',
+            targetUrl
+          );
+        } else {
+          window.history.replaceState(
+            { section: 'gallery', lang, projectSlug: slug },
+            '',
+            targetUrl
+          );
+        }
+      }
+      if (slug) {
+        setActiveSection('gallery');
+      }
+    },
+    [lang]
+  );
 
   const getUrlForSection = useCallback(
     (sectionId: string, targetLang?: Language): string => {
@@ -276,6 +327,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
 
       setActiveSection(sectionId);
+      if (sectionId !== 'gallery') {
+        setGalleryProjectSlugState(null);
+      }
 
       // Smooth scroll to target section
       if (sectionId === 'home') {
@@ -303,8 +357,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Update URL to new language with current active section
     const currentSlug = SECTION_SLUGS[newLang][activeSection] || SECTION_SLUGS[newLang]['home'];
     const basePath = getBasePath();
-    const newUrl = `${basePath}/${newLang.toLowerCase()}/${currentSlug}`;
-    window.history.pushState({ section: activeSection, lang: newLang }, '', newUrl);
+    const projectSuffix =
+      activeSection === 'gallery' && galleryProjectSlug ? `/${galleryProjectSlug}` : '';
+    const newUrl = `${basePath}/${newLang.toLowerCase()}/${currentSlug}${projectSuffix}`;
+    window.history.pushState(
+      { section: activeSection, lang: newLang, projectSlug: galleryProjectSlug },
+      '',
+      newUrl
+    );
   };
 
   const toggleLang = () => {
@@ -312,16 +372,20 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLang(nextLang);
   };
 
-  const t = (key: string): string => {
-    return translations[lang][key] || key;
-  };
+  const t = useCallback(
+    (key: string): string => {
+      return translations[lang][key] || key;
+    },
+    [lang]
+  );
 
   // Handle Initial Landing and Popstate (Browser Back/Forward)
   useEffect(() => {
     const handlePopState = () => {
-      const { initialLang, initialSection } = parsePath();
+      const { initialLang, initialSection, initialProjectSlug } = parsePath();
       setLangState(initialLang);
       setActiveSection(initialSection);
+      setGalleryProjectSlugState(initialProjectSlug);
 
       if (initialSection === 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -342,11 +406,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     window.addEventListener('popstate', handlePopState);
 
     // On Initial Mount, if URL has a section or path, normalize URL and scroll
-    const { initialLang, initialSection } = parsePath();
+    const { initialLang, initialSection, initialProjectSlug } = parsePath();
     const basePath = getBasePath();
-    const normalizedUrl = `${basePath}/${initialLang.toLowerCase()}/${SECTION_SLUGS[initialLang][initialSection]}`;
+    const projectSuffix =
+      initialSection === 'gallery' && initialProjectSlug ? `/${initialProjectSlug}` : '';
+    const normalizedUrl = `${basePath}/${initialLang.toLowerCase()}/${SECTION_SLUGS[initialLang][initialSection]}${projectSuffix}`;
     if (window.location.pathname !== normalizedUrl) {
-      window.history.replaceState({ section: initialSection, lang: initialLang }, '', normalizedUrl);
+      window.history.replaceState(
+        { section: initialSection, lang: initialLang, projectSlug: initialProjectSlug },
+        '',
+        normalizedUrl
+      );
     }
 
     if (initialSection !== 'home') {
@@ -377,6 +447,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         t,
         activeSection,
         setActiveSection,
+        galleryProjectSlug,
+        setGalleryProjectSlug,
         navigateToSection,
         getUrlForSection,
       }}

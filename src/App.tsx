@@ -8,9 +8,12 @@ import { Gallery } from './components/sections/Gallery';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
 import { LanguageProvider } from './context/LanguageContext';
+import { initAnalytics } from './utils/analytics';
+import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
 
 export const App: React.FC = () => {
   useEffect(() => {
+    initAnalytics();
     // Initialize AOS (Animate On Scroll) via CDN
     if (window.AOS) {
       window.AOS.init({
@@ -40,6 +43,9 @@ export const App: React.FC = () => {
 
         {/* Minimalist Footer */}
         <Footer />
+
+        {/* Floating WhatsApp CTA */}
+        <FloatingWhatsApp />
       </div>
     </LanguageProvider>
   );
